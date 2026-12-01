@@ -29,17 +29,40 @@ test("a user can create a note", async ({ page }) => {
 });
 
 test("a note is still there after the page is reloaded", async ({ page }) => {
-  // TODO
+  const title = unique("Persistent note");
+
+  await addNote(page, title);
+  await page.reload();
+
+  await expect(page.getByRole("heading", { name: title })).toBeVisible();
 });
 
 test("a user can edit a note", async ({ page }) => {
-  // TODO
+  const title = unique("Original note");
+  const newTitle = unique("Edited note");
+
+  await addNote(page, title);
+
+  await page.getByRole("button", { name: `Edit ${title}` }).click();
+  await page.getByLabel("Title").fill(newTitle);
+  await page.getByRole("button", { name: "Save changes" }).click();
+
+  await expect(page.getByRole("heading", { name: newTitle })).toBeVisible();
+  await expect(page.getByRole("heading", { name: title })).toHaveCount(0);
 });
 
 test("a user can delete a note", async ({ page }) => {
-  // TODO
+  const title = unique("Delete note");
+
+  await addNote(page, title);
+
+  await page.getByRole("button", { name: `Delete ${title}` }).click();
+
+  await expect(page.getByRole("heading", { name: title })).toHaveCount(0);
 });
 
 test("a note without a title is refused", async ({ page }) => {
-  // TODO
+  await page.getByRole("button", { name: "Add note" }).click();
+
+  await expect(page.getByRole("alert")).toHaveText("Title is required");
 });
