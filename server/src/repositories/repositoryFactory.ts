@@ -14,7 +14,7 @@ export function createNoteRepository(storeType: string): NoteRepository {
         return new InMemoryNoteRepository();
 
         default:
-            throw new Error('Unknown Store Type: $(storeType)')
+            throw new Error(`Unknown Store Type: ${storeType}`)
   }
 } 
 
