@@ -36,14 +36,24 @@ describe('validateNoteInput', () => {
 
   it('rejects a title that is too long', () => {
     // TODO
+    const result = validateNoteInput({
+      title:'a'.repeat(MAX_TITLE_LENGTH + 1),
+    });
+
+    expect(result.ok).toBe(false);
   });
 
   it('accepts a title of exactly the maximum length', () => {
     // TODO
+    const result = validateNoteInput({ title: 'a'.repeat(MAX_TITLE_LENGTH) });
+    expect(result.ok).toBe(true)
   });
 
   it('rejects a body that is not text', () => {
     // TODO
+    const result = validateNoteInput({title: 'Milk', body:42});
+
+    expect(result.ok).toEqual({ ok: false, errors: ['Body must be text'] });
   });
 
   it('rejects a body that is too long', () => {
