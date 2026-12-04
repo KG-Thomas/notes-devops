@@ -13,16 +13,19 @@ export function createNotesRouter(repository: NoteRepository): Router {
 
   router.post("/", async (req, res) => {
     const result = validateNoteInput(req.body);
+
     if (!result.ok) {
       res.status(400).json({ errors: result.errors });
       return;
     }
+
     const note = await repository.create(result.value);
     res.status(201).json(note);
   });
 
   router.put("/:id", async (req, res) => {
     const result = validateNoteInput(req.body);
+
     if (!result.ok) {
       res.status(400).json({ errors: result.errors });
       return;
@@ -45,6 +48,7 @@ export function createNotesRouter(repository: NoteRepository): Router {
       res.status(404).json({ errors: ["Note not found"] });
       return;
     }
+
     res.status(204).end();
     // TODO: otherwise answer 204 with no body
   });
