@@ -73,15 +73,21 @@ jobs:
       - name: Install dependencies
         run: |
           # TODO: npm ci for server, client and e2e, using --prefix
+          npm ci --prefix server
+          npm ci --prefix client
+          npm ci --prefix e2e
       - name: Build the app
         run: |
           # TODO: build the client, then the server, using --prefix
+          npm run build --prefix client
+          npm run build --prefix server
       - name: Install Chromium
         working-directory: e2e
         run: npx playwright install --with-deps chromium
       - name: Run Playwright
         working-directory: e2e
-        run: # TODO
+        run: npx playwright test
+        
       - name: Upload the Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
