@@ -20,7 +20,7 @@ export function createNotesRouter(repository: NoteRepository): Router {
     }
 
     const note = await repository.create(result.value);
-    res.status(201).json(note);
+    res.status(200).json(note);
   });
 
   router.put("/:id", async (req, res) => {
